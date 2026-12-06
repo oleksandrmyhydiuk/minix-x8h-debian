@@ -1,0 +1,2 @@
+obj-m := meson-mx-sdhc.o
+meson-mx-sdhc-y := meson-mx-sdhc-clkc.o meson-mx-sdhc-mmc.o
