@@ -1,0 +1,8 @@
+[Unit]
+Description=Write boot diagnostics to BOOT partition
+After=local-fs.target
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/bootlog
+[Install]
+WantedBy=multi-user.target
