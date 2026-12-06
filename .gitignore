@@ -1,0 +1,26 @@
+# Local backups, raw dumps, and session logs (keep private)
+backup/
+box-state/
+build/
+claude-session/
+scratchpad/
+sd-card-BOOT/
+archive-orig/
+release-artifacts/
+
+# Compiled kernel module / binaries
+*.ko
+*.o
+*.mod
+*.mod.c
+*.order
+*.symvers
+*.img
+*.img.xz
+*.img.zst
+*.tar
+*.tar.xz
+*.tar.zst
+.tmp_versions/
+modules.order
+Module.symvers
