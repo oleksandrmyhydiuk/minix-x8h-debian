@@ -1,0 +1,21 @@
+#!/bin/sh
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in prereqs) prereqs; exit 0;; esac
+LR=""
+for x in $(cat /proc/cmdline); do case "$x" in looproot=*) LR="${x#looproot=}";; esac; done
+[ -z "$LR" ] && exit 0
+DEV="${LR%%:*}"; OFF="${LR#*:}"
+modprobe meson_mx_sdhc 2>/dev/null || true
+modprobe loop || true
+i=0
+while [ $i -lt 30 ]; do
+  if [ "$DEV" = emmc ]; then
+    for b in /sys/block/mmcblk[0-9]; do
+      [ "$(cat $b/device/type 2>/dev/null)" = MMC ] && D=${b##*/}
+    done
+  else D=$DEV; fi
+  [ -n "$D" ] && [ -b "/dev/$D" ] && break
+  sleep 1; i=$((i+1))
+done
+/sbin/losetup -o "$OFF" /dev/loop0 "/dev/$D"

@@ -1,0 +1,9 @@
+setenv bootfromnand 0
+setenv emmc_args 'setenv bootargs root=/dev/loop0 looproot=emmc:1954545664 rootwait rw console=ttyAML0,115200n8 no_console_suspend net.ifnames=0'
+setenv emmc_rd1 'mmc dev 1; mmc read 0x21000000 0x384000 0x4000; mmc read 0x21800000 0x388000 0x80; mmc read 0x22000000 0x38C000 0x18000'
+setenv emmc_rd2 'mmc read 1 0x21000000 0x384000 0x4000; mmc read 1 0x21800000 0x388000 0x80; mmc read 1 0x22000000 0x38C000 0x18000'
+setenv emmc_rd3 'store read data 0x21000000 0 0x800000; store read data 0x21800000 0x800000 0x10000; store read data 0x22000000 0x1000000 0x3000000'
+setenv start_emmc 'run emmc_args; run emmc_rd1; bootm 0x21000000 0x22000000 0x21800000; run emmc_rd2; bootm 0x21000000 0x22000000 0x21800000; run emmc_rd3; bootm 0x21000000 0x22000000 0x21800000'
+setenv bootcmd 'run start_linux; run start_emmc; run storeboot'
+saveenv
+run start_linux
